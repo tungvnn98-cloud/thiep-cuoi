@@ -44,7 +44,7 @@ TRAI = {
     "maps": "https://maps.google.com/?q=Nh%C3%A0+h%C3%A0ng+Thu%E1%BB%B3+Linh+92+t%E1%BB%95+2+Tam+%C4%90i%E1%BB%87p+Ninh+B%C3%ACnh",
 }
 GAI = {
-    "ten": "Nhà thờ họ Vũ Trọng",
+    "ten": "HỌ VŨ TRỌNG ĐẢO HÀ NAM QUẢNG YÊN",  # đúng như Figma (tên trên Google Maps)
     "dia_chi": "Phường Phong Cốc, Đảo Hà Nam,<br>Quảng Yên, Quảng Ninh",
     "maps": "https://www.google.com/maps/place/H%E1%BB%8C+V%C5%A8+TR%E1%BB%8CNG+%C4%90%E1%BA%A2O+H%C3%80+NAM+QU%E1%BA%A2NG+Y%C3%8AN/@20.9019675,106.8073196,17z/data=!3m1!4b1!4m6!3m5!1s0x314a650049a04c4b:0xe53d7a74ad4c0e26!8m2!3d20.9019625!4d106.8098945!16s%2Fg%2F11wv8t2dzy",
 }
@@ -55,39 +55,30 @@ QUA = [
     {"vai": "Cô dâu", "ten": "Vũ Thị Vân Anh", "bank": "Techcombank · 1903 8362 3770 11", "qr": "/assets/img/qr-co-dau.svg"},
 ]
 
+# Giờ ghi dạng "16:00 – 27/12/2026" (trang bìa). Trang thông tin tự đổi " – " thành " - " như Figma.
 BAN_A = {
     "slug": "",  # trang chủ
     "variant": "a",
-    "ngay": "Chủ Nhật · 27.12.2026",
-    "am": "Tức ngày 19 tháng 11 năm Bính Ngọ",
-    "bia_trai": "Nhà trai · 16:00 · Tam Điệp, Ninh Bình",
-    "bia_gai": "Nhà gái · 09:00 · Phong Cốc, Quảng Yên",
-    "nhan_trai": "Tiệc nhà trai · 16:00",
-    "nhan_gai": "Tiệc nhà gái · 09:00",
-    "nhan_trai_desk": " · Chủ Nhật 27.12",  # chỉ hiện trên máy tính
-    "nhan_gai_desk": " · Chủ Nhật 27.12",
-    "chon_trai": "Nhà trai · Chủ Nhật 27.12, 16:00",
-    "chon_gai": "Nhà gái · Chủ Nhật 27.12, 09:00",
-    "ten_mau": "Nguyễn Văn A",
-    "ngan_dia_diem": False,  # True = đường phân cách giữa hai nơi tổ chức hiện cả trên điện thoại; False = chỉ trên máy tính
+    "gio_trai": "16:00 – 27/12/2026",
+    "am_trai": "Tức ngày 19 tháng 11 năm Bính Ngọ",
+    "gio_gai": "09:00 – 27/12/2026",
+    "am_gai": "Tức ngày 19 tháng 11 năm Bính Ngọ",
+    "chon_trai": "Nhà trai · 27/12/2026, 16:00",
+    "chon_gai": "Nhà gái · 27/12/2026, 09:00",
+    "ten_mau": "Tên của bạn",
     "co_anh_bia": True,
     "mo_ta": "Thiệp mời lễ thành hôn của Thanh Tùng & Vân Anh · Chủ Nhật 27.12.2026",
 }
 BAN_B = {
     "slug": "thu-bay",
     "variant": "b",
-    "ngay": "26 – 27.12.2026",
-    "am": "Tức ngày 18 – 19 tháng 11 năm Bính Ngọ",
-    "bia_trai": "Nhà trai · 16:00 · Chủ Nhật 27.12",
-    "bia_gai": "Nhà gái · 17:00 · Thứ Bảy 26.12",
-    "nhan_trai": "Tiệc nhà trai · 16:00 · Chủ Nhật 27.12",
-    "nhan_gai": "Tiệc nhà gái · 17:00 · Thứ Bảy 26.12",
-    "nhan_trai_desk": "",
-    "nhan_gai_desk": "",
-    "chon_trai": "Nhà trai · Chủ Nhật 27.12, 16:00",
+    "gio_trai": "16:00 – 27/12/2026",
+    "am_trai": "Tức ngày 19 tháng 11 năm Bính Ngọ",
+    "gio_gai": "17:00 – 26/12/2026",
+    "am_gai": "Tức ngày 18 tháng 11 năm Bính Ngọ",
+    "chon_trai": "Nhà trai · 27/12/2026, 16:00",
     "chon_gai": "Nhà gái · Thứ Bảy 26.12, 17:00",
     "ten_mau": "Tên của bạn",
-    "ngan_dia_diem": True,
     "co_anh_bia": False,  # Theo thiết kế Figma, bản B chưa dùng ảnh tiêu đề
     "mo_ta": "Thiệp mời lễ thành hôn của Thanh Tùng & Vân Anh · 26 – 27.12.2026",
 }
@@ -113,7 +104,7 @@ TEMPLATE = """<!doctype html>
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap&subset=vietnamese" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap&subset=vietnamese" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/style.css">
 </head>
 <body data-variant="{variant}">
@@ -128,10 +119,15 @@ TEMPLATE = """<!doctype html>
     <h1 class="names" id="ten-bia"><span>Thanh Tùng</span><span class="amp" aria-hidden="true">&amp;</span><span class="visually-hidden">và</span><span>Vân Anh</span></h1>
     <span class="rule" aria-hidden="true"><i></i></span>
     <div class="cover__time">
-      <p class="date">{ngay}</p>
-      <p class="lunar">{am}</p>
+      <p class="t-label">Nhà trai</p>
+      <p class="t-time">{gio_trai}</p>
+      <p class="t-lunar">{am_trai}</p>
     </div>
-    <p class="lines"><span>{bia_trai}</span><span>{bia_gai}</span></p>
+    <div class="cover__time">
+      <p class="t-label">Nhà gái</p>
+      <p class="t-time">{gio_gai}</p>
+      <p class="t-lunar">{am_gai}</p>
+    </div>
     <a class="btn btn--gold" id="mo-thiep" href="#thong-tin">Mở thiệp</a>
   </div>
 </section>
@@ -150,20 +146,19 @@ TEMPLATE = """<!doctype html>
       <img src="/assets/img/anh-cuoi.jpg" width="1086" height="1448" alt="Ảnh cưới của Thanh Tùng và Vân Anh" decoding="async" fetchpriority="low">
     </figure>
 
-    <div class="when">
-      <p class="date">{ngay}</p>
-      <p class="lunar">{am}</p>
-    </div>
-
     <section class="venue" aria-label="Tiệc nhà trai">
-      <p class="eyebrow">{nhan_trai}<span class="desk">{nhan_trai_desk}</span></p>
+      <p class="eyebrow">Tiệc nhà trai</p>
+      <p class="venue__time">{info_gio_trai}</p>
+      <p class="venue__lunar">{am_trai}</p>
       <h3>{trai_ten}</h3>
       <p class="addr">{trai_dia_chi}</p>
       <a class="btn btn--outline" href="{trai_maps}" target="_blank" rel="noopener">Chỉ đường<span class="visually-hidden"> đến tiệc nhà trai (mở Google Maps)</span></a>
     </section>
 {ngan_dia_diem}
     <section class="venue" aria-label="Tiệc nhà gái">
-      <p class="eyebrow">{nhan_gai}<span class="desk">{nhan_gai_desk}</span></p>
+      <p class="eyebrow">Tiệc nhà gái</p>
+      <p class="venue__time">{info_gio_gai}</p>
+      <p class="venue__lunar">{am_gai}</p>
       <h3>{gai_ten}</h3>
       <p class="addr">{gai_dia_chi}</p>
       <a class="btn btn--outline" href="{gai_maps}" target="_blank" rel="noopener">Chỉ đường<span class="visually-hidden"> đến tiệc nhà gái (mở Google Maps)</span></a>
@@ -319,14 +314,15 @@ def render(cfg):
         for k, val in v.items():
             data[f"{pre}_{k}"] = val
     # Escape các trường chữ thường; giữ nguyên <br> trong địa chỉ.
-    for k in ("ngay", "am", "bia_trai", "bia_gai", "nhan_trai", "nhan_gai", "chon_trai", "chon_gai"):
+    for k in ("gio_trai", "am_trai", "gio_gai", "am_gai", "chon_trai", "chon_gai"):
         data[k] = html.escape(data[k], quote=False)
+    data["info_gio_trai"] = data["gio_trai"].replace(" – ", " - ")
+    data["info_gio_gai"] = data["gio_gai"].replace(" – ", " - ")
     data["ten_mau"] = html.escape(data["ten_mau"], quote=True)
     data["mo_ta"] = html.escape(data["mo_ta"], quote=True)
     data["anh_bia"] = _anh_bia(cfg)
     data["cover_class"] = " cover--photo" if data["anh_bia"] else ""
-    cls = "rule" if cfg["ngan_dia_diem"] else "rule rule--desk"
-    data["ngan_dia_diem"] = f'\n    <span class="{cls}" aria-hidden="true"><b></b><i></i><b></b></span>\n'
+    data["ngan_dia_diem"] = '\n    <span class="rule" aria-hidden="true"><b></b><i></i><b></b></span>\n'
     data["album"] = _album()
     data["qua"] = _qua_cards()
     data["nhac"] = _nhac()
