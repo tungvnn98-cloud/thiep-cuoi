@@ -45,5 +45,5 @@ Khi `RSVP_URL` còn trống, biểu mẫu báo "chưa được kết nối" thay
 ### Hai tên miền
 
 - `ta-wedding-27.vercel.app` mở bản A (chỉ ngày 27/12).
-- `ta-wedding-26-27.vercel.app` mở bản B (26 + 27/12). Tên miền này được nối bằng `rewrites` trong `vercel.json` (theo tên host).
+- `ta-wedding-26-27.vercel.app` mở bản B (26 + 27/12). Tên miền này chuyển `/` sang `/thu-bay` bằng `redirects` theo tên host trong `vercel.json` (rewrite không chạy được vì file tĩnh `index.html` được ưu tiên).
 - Tên miền cũ `thiep-cuoi-q7hg.vercel.app` vẫn mở bản A ở `/` và bản B ở `/thu-bay`.

@@ -47,7 +47,7 @@
       ]
     }
   ],
-  "rewrites": [
+  "redirects": [
     {
       "source": "/",
       "has": [
@@ -56,7 +56,8 @@
           "value": "ta-wedding-26-27.vercel.app"
         }
       ],
-      "destination": "/thu-bay/index.html"
+      "destination": "/thu-bay",
+      "permanent": false
     }
   ]
 }
