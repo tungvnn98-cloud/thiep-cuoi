@@ -54,6 +54,7 @@
       }, 50);
     }
     function play() {
+      if (!audio.paused) { return; }
       wantPlay = true;
       audio.volume = 0;
       var p = audio.play();
@@ -71,9 +72,31 @@
     musicBtn.addEventListener("click", function () {
       if (audio.paused) { store(false); play(); } else { store(true); pause(); }
     });
-    /* Bấm "Mở thiệp" là thao tác của khách nên trình duyệt cho phép phát nhạc. */
-    if (openBtn) {
-      openBtn.addEventListener("click", function () { if (audio.paused && !userMuted()) { play(); } });
+
+    /* Mặc định BẬT nhạc: thử phát ngay khi vào trang. Nếu trình duyệt chặn (thường gặp trên điện thoại)
+       thì phát ở lần chạm / bấm phím đầu tiên của khách. Khách đã chủ động tắt thì không tự bật lại. */
+    if (!userMuted()) {
+      var armed = false;
+      var disarm = function () {
+        armed = false;
+        ["click", "touchend", "keydown"].forEach(function (t) { document.removeEventListener(t, onFirstGesture, true); });
+      };
+      var onFirstGesture = function (e) {
+        if (e.target && e.target.closest && e.target.closest("#nut-nhac")) { disarm(); return; }  /* nút loa tự xử lý */
+        disarm();
+        if (!userMuted()) { play(); }
+      };
+      var arm = function () {
+        if (armed) { return; }
+        armed = true;
+        ["click", "touchend", "keydown"].forEach(function (t) { document.addEventListener(t, onFirstGesture, true); });
+      };
+      audio.volume = 0;
+      var first = audio.play();
+      if (first && first.then) {
+        first.then(function () { wantPlay = true; paint(true); fadeTo(TARGET, 1200); })
+             .catch(function () { arm(); });
+      } else { arm(); }
     }
     /* Tạm dừng khi rời tab, phát lại khi quay về nếu khách đang bật. */
     document.addEventListener("visibilitychange", function () {

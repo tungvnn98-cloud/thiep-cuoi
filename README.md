@@ -21,7 +21,7 @@ Hai phần này đang **tắt** (chưa có ảnh). Khi đã có ảnh:
 ### Nhạc nền
 
 - File nhạc: `assets/audio/dam-cuoi.m4a`. Đường dẫn khai báo bằng `NHAC` ở đầu `tools/build.py` (đặt `NHAC = None` để bỏ nhạc và nút loa).
-- Nút loa tròn ở góc phải trên. Nhạc bắt đầu khi khách bấm "Mở thiệp" (trình duyệt không cho tự phát khi chưa bấm gì). Khách bấm nút loa để tắt/bật; nếu đã tắt thì lần sau vào lại nhạc không tự bật.
+- Nút loa tròn ở góc phải dưới. Nhạc mặc định BẬT: web thử tự phát ngay khi mở. Nhiều trình duyệt (nhất là điện thoại) chặn nhạc khi khách chưa chạm vào trang, khi đó nhạc phát ở lần chạm đầu tiên (thường là bấm "Mở thiệp"). Khách bấm nút loa để tắt/bật; nếu đã tắt thì lần sau vào lại nhạc không tự bật.
 - Đổi bài: thay file cùng tên rồi push. Nên để dưới khoảng 4 MB (AAC 128 kbps, dưới 4 phút).
 - Chạy `python3 tools/build.py` sau khi đổi `NHAC`.
 
