@@ -86,6 +86,7 @@ p { margin: 0; }
 .btn--outline:hover { background: rgba(184, 147, 74, 0.12); }
 .btn--navy { background: var(--navy); color: var(--ivory); width: 100%; min-height: 52px; font-size: 15px; }
 .btn--navy:hover { background: #26395a; }
+.btn--block { width: 100%; min-height: 52px; font-size: 15px; }
 .btn[disabled] { opacity: 0.6; cursor: progress; }
 
 /* =====================  TRANG BÌA  ===================== */
@@ -109,6 +110,14 @@ p { margin: 0; }
 .cover .date { font-size: 18px; font-weight: 500; margin-bottom: 6px; }
 .cover .lunar { font-size: 13px; color: #d7dbe3; margin-bottom: 22px; }
 .cover .lines { font-size: 14px; line-height: 1.7; color: #eceff4; margin-bottom: 32px; }
+
+/* ---- Ảnh tiêu đề trên trang bìa (chỉ khi ANH_BIA có ảnh) ---- */
+.cover__photo { position: relative; margin: 0 0 20px; width: 190px; }
+.cover__photo img { width: 100%; height: auto; aspect-ratio: 190 / 250; object-fit: cover; border-radius: 999px 999px 0 0; }
+.cover__photo::before {
+  content: ""; position: absolute; inset: -8px; border: 1px solid var(--gold-light); border-radius: 999px 999px 0 0; pointer-events: none;
+}
+.cover--photo .mono { display: none; }
 
 /* =====================  TRANG THÔNG TIN LỄ  ===================== */
 .info { position: relative; min-height: 100vh; min-height: 100svh; background: var(--ivory); padding: 64px 40px; }
@@ -139,19 +148,36 @@ p { margin: 0; }
 .rsvp h2 { margin: 0; text-align: center; font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; }
 .field { display: grid; gap: 8px; }
 .field label { font-size: 13px; font-weight: 500; }
-.field input, .field select {
+.field input[type="text"], .field input[type="number"] {
   width: 100%; min-height: 48px; padding: 0 14px; border-radius: 8px;
   border: 1px solid var(--gold); background: var(--white); color: var(--navy);
   font: 400 15px/1.2 var(--sans); appearance: none; -webkit-appearance: none;
 }
-.field select {
-  padding-right: 40px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%231b2a41' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-  background-repeat: no-repeat; background-position: right 14px center;
-}
 .field input::placeholder { color: #8a93a1; }
-.field input:focus-visible, .field select:focus-visible { outline: 3px solid rgba(184, 147, 74, 0.55); outline-offset: 1px; }
-.field--error input, .field--error select { border-color: var(--seal); }
+.field input[type="text"]:focus-visible, .field input[type="number"]:focus-visible { outline: 3px solid rgba(184, 147, 74, 0.55); outline-offset: 1px; }
+.field--error input[type="text"], .field--error input[type="number"] { border-color: var(--seal); }
+.field--error .check { border-color: var(--seal); }
+
+/* ---- Nhóm hộp chọn (bên dự tiệc) ---- */
+.field--group { border: 0; padding: 0; margin: 0; min-width: 0; }
+.field--group legend { padding: 0; margin-bottom: 8px; font-size: 13px; font-weight: 500; }
+.field--group { display: grid; gap: 8px; }
+.check {
+  position: relative; display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 14px;
+  border: 1px solid var(--gold); border-radius: 8px; background: var(--white); cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.check input { position: absolute; opacity: 0; width: 100%; height: 100%; inset: 0; margin: 0; cursor: pointer; }
+.check__box {
+  flex: none; width: 22px; height: 22px; border-radius: 5px; border: 1.5px solid var(--gold); background: var(--white);
+  transition: background-color 0.15s var(--ease), border-color 0.15s var(--ease);
+}
+.check__text { font-size: 14px; line-height: 1.3; text-align: left; }
+.check input:checked + .check__box {
+  background: var(--navy) center / 14px 14px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14' fill='none'%3E%3Cpath d='M2.5 7.4l3 3 6-6.4' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  border-color: var(--navy);
+}
+.check input:focus-visible + .check__box { outline: 3px solid rgba(184, 147, 74, 0.7); outline-offset: 2px; }
 .field__msg { font-size: 13px; color: var(--seal); min-height: 0; }
 .field__msg:empty { display: none; }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
@@ -163,6 +189,40 @@ p { margin: 0; }
 .thanks p { color: var(--muted); font-size: 14px; }
 
 .closing { font-family: var(--serif); font-size: 18px; line-height: 1.5; }
+
+/* =====================  GỬI QUÀ MỪNG CƯỚI (hộp thoại QR)  ===================== */
+body:has(dialog[open]) { overflow: hidden; }
+.gift {
+  padding: 0; border: 1px solid var(--gold); background: var(--ivory); color: var(--navy);
+  width: 100%; max-width: 100%; max-height: 92vh; max-height: 92svh; overflow: auto;
+  margin: auto 0 0; border-radius: 20px 20px 0 0; border-bottom: 0;
+}
+.gift::backdrop { background: rgba(27, 42, 65, 0.6); }
+.gift__panel { display: grid; justify-items: center; gap: 20px; padding: 12px 40px 32px; text-align: center; }
+.gift__handle { width: 40px; height: 4px; border-radius: 2px; background: var(--gold-light); }
+.gift__grid { display: grid; gap: 28px; justify-items: center; width: 100%; }
+.gift__card { display: grid; gap: 6px; justify-items: center; }
+.gift__card .eyebrow { color: var(--gold-text); font-size: 11px; }
+.gift__name { font-size: 15px; font-weight: 600; margin-top: 2px; }
+.gift__bank { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+.gift__qr { padding: 8px; background: var(--white); border: 1px solid var(--gold); border-radius: 6px; line-height: 0; }
+.gift__qr img { width: 200px; height: 200px; image-rendering: pixelated; image-rendering: crisp-edges; }
+@media (prefers-reduced-motion: no-preference) {
+  .gift[open] { animation: sheet 0.28s var(--ease) both; }
+  @keyframes sheet { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+}
+
+/* =====================  ALBUM ẢNH CƯỚI (đang ẩn qua SHOW_ALBUM trong tools/build.py)  ===================== */
+.album { width: 100%; display: grid; gap: 14px; justify-items: center; }
+.album .eyebrow { color: var(--navy); }
+.album__lead { font-family: var(--serif); font-size: 20px; }
+.album__grid { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 2px; }
+.album__item { position: relative; margin: 0; overflow: hidden; border: 1px solid var(--gold); border-radius: 6px; background: rgba(217, 190, 134, 0.28); }
+.album__item img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.album__item--wide { grid-column: 1 / -1; aspect-ratio: 31 / 20; }
+.album__item--half { aspect-ratio: 3 / 4; }
+.album__item--sq { aspect-ratio: 6 / 5; }
+.album__item--tall { grid-row: span 2; }
 
 /* ---- Hiệu ứng vào trang (tôn trọng giảm chuyển động) ---- */
 @media (prefers-reduced-motion: no-preference) {
@@ -182,6 +242,17 @@ p { margin: 0; }
   .info__content { max-width: 380px; gap: 44px; }
   .info .names { font-size: 50px; }
   .cover__art { background-size: auto 112%; }
+  .cover--photo .cover__body { max-width: 980px; grid-template-columns: 320px minmax(0, 480px); column-gap: 72px; align-items: center; }
+  .cover--photo .cover__body > * { grid-column: 2; }
+  .cover--photo .cover__photo { grid-column: 1; grid-row: 1 / span 8; width: 320px; margin: 0; }
+  .cover--photo .cover__photo img { aspect-ratio: 320 / 520; }
+  .cover--photo .mono { display: grid; }
+  .gift { margin: auto; max-width: 560px; border-radius: 16px; border-bottom: 1px solid var(--gold); }
+  .gift__handle { display: none; }
+  .gift__panel { padding: 40px 48px 36px; gap: 24px; }
+  .gift__grid { grid-template-columns: 1fr 1fr; gap: 24px; }
+  .gift__qr img { width: 184px; height: 184px; }
+  .album__lead { font-size: 24px; }
 }
 
 @media (min-width: 900px) and (max-height: 760px) {

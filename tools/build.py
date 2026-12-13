@@ -1,12 +1,39 @@
 #!/usr/bin/env python3
 """Sinh 2 trang HTML từ một khuôn: index.html (bản A) và thu-bay/index.html (bản B).
 Sửa nội dung ở BAN_A / BAN_B rồi chạy:  python3 tools/build.py
+
+Hai công tắc quan trọng (ở ngay dưới đây):
+  SHOW_ALBUM  = True  -> hiện mục "Album ảnh cưới" (cần 5–7 ảnh trong ALBUM)
+  ANH_BIA     = "..." -> hiện ảnh tiêu đề (khung vòm) trên trang bìa
 """
 import html
 import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
+# ---------------------------------------------------------------------------
+# CÔNG TẮC ẢNH
+# ---------------------------------------------------------------------------
+SHOW_ALBUM = False  # Đang ẩn. Bật True khi đã bỏ ảnh vào assets/img/album/
+# Tên file ảnh album, đặt trong assets/img/album/. Dùng 5, 6 hoặc 7 ảnh.
+# Thứ tự = thứ tự hiển thị (ảnh 1 là ảnh ngang lớn).
+ALBUM = [
+    "album-1.jpg",
+    "album-2.jpg",
+    "album-3.jpg",
+    "album-4.jpg",
+    "album-5.jpg",
+    "album-6.jpg",
+]
+ALBUM_DIR = "assets/img/album"
+
+# Ảnh tiêu đề trên trang bìa (ảnh dọc 3:4). None = không hiện.
+# Ví dụ khi có ảnh: ANH_BIA = "assets/img/anh-bia.jpg"
+ANH_BIA = None
+
+# ---------------------------------------------------------------------------
+# THÔNG TIN
+# ---------------------------------------------------------------------------
 TRAI = {
     "ten": "Nhà hàng Thuỳ Linh (cơ sở 2)",
     "dia_chi": "Số 92, tổ 2, Tam Điệp, Ninh Bình",
@@ -18,6 +45,12 @@ GAI = {
     "maps": "https://www.google.com/maps/place/H%E1%BB%8C+V%C5%A8+TR%E1%BB%8CNG+%C4%90%E1%BA%A2O+H%C3%80+NAM+QU%E1%BA%A2NG+Y%C3%8AN/@20.9019675,106.8073196,17z/data=!3m1!4b1!4m6!3m5!1s0x314a650049a04c4b:0xe53d7a74ad4c0e26!8m2!3d20.9019625!4d106.8098945!16s%2Fg%2F11wv8t2dzy",
 }
 
+# Quà mừng cưới: mã QR nằm ở assets/img/qr-*.svg
+QUA = [
+    {"vai": "Chú rể", "ten": "Vũ Thanh Tùng", "bank": "Techcombank · 1903 7916 0170 16", "qr": "/assets/img/qr-chu-re.svg"},
+    {"vai": "Cô dâu", "ten": "Vũ Thị Vân Anh", "bank": "Techcombank · 1903 8362 3770 11", "qr": "/assets/img/qr-co-dau.svg"},
+]
+
 BAN_A = {
     "slug": "",  # trang chủ
     "variant": "a",
@@ -27,8 +60,11 @@ BAN_A = {
     "bia_gai": "Nhà gái · 09:00 · Phong Cốc, Quảng Yên",
     "nhan_trai": "Tiệc nhà trai · 16:00",
     "nhan_gai": "Tiệc nhà gái · 09:00",
-    "chon_trai": "Nhà trai · 16:00 Chủ Nhật 27.12",
-    "chon_gai": "Nhà gái · 09:00 Chủ Nhật 27.12",
+    "chon_trai": "Nhà trai · Chủ Nhật 27.12, 16:00",
+    "chon_gai": "Nhà gái · Chủ Nhật 27.12, 09:00",
+    "ten_mau": "Nguyễn Văn A",
+    "ngan_dia_diem": False,  # True = có đường phân cách giữa hai nơi tổ chức
+    "co_anh_bia": True,
     "mo_ta": "Thiệp mời lễ thành hôn của Thanh Tùng & Vân Anh · Chủ Nhật 27.12.2026",
 }
 BAN_B = {
@@ -40,8 +76,11 @@ BAN_B = {
     "bia_gai": "Nhà gái · 17:00 · Thứ Bảy 26.12",
     "nhan_trai": "Tiệc nhà trai · 16:00 · Chủ Nhật 27.12",
     "nhan_gai": "Tiệc nhà gái · 17:00 · Thứ Bảy 26.12",
-    "chon_trai": "Nhà trai · 16:00 Chủ Nhật 27.12",
-    "chon_gai": "Nhà gái · 17:00 Thứ Bảy 26.12",
+    "chon_trai": "Nhà trai · Chủ Nhật 27.12, 16:00",
+    "chon_gai": "Nhà gái · Thứ Bảy 26.12, 17:00",
+    "ten_mau": "Tên của bạn",
+    "ngan_dia_diem": True,
+    "co_anh_bia": False,  # Theo thiết kế Figma, bản B chưa dùng ảnh tiêu đề
     "mo_ta": "Thiệp mời lễ thành hôn của Thanh Tùng & Vân Anh · 26 – 27.12.2026",
 }
 
@@ -72,12 +111,12 @@ TEMPLATE = """<!doctype html>
 <body data-variant="{variant}">
 <main>
 
-<section id="bia" class="cover" aria-labelledby="ten-bia">
+<section id="bia" class="cover{cover_class}" aria-labelledby="ten-bia">
   <div class="cover__art" aria-hidden="true"></div>
   <span class="frame frame--outer" aria-hidden="true"></span>
   <span class="frame frame--inner" aria-hidden="true"></span>
   <div class="cover__body">
-    {mono}
+{anh_bia}    {mono}
     <p class="eyebrow">Thiệp mời lễ thành hôn</p>
     <h1 class="names" id="ten-bia"><span>Thanh Tùng</span><span class="amp" aria-hidden="true">&amp;</span><span class="visually-hidden">và</span><span>Vân Anh</span></h1>
     <span class="rule" aria-hidden="true"><i></i></span>
@@ -114,21 +153,21 @@ TEMPLATE = """<!doctype html>
       <p class="addr">{trai_dia_chi}</p>
       <a class="btn btn--outline" href="{trai_maps}" target="_blank" rel="noopener">Chỉ đường<span class="visually-hidden"> đến tiệc nhà trai (mở Google Maps)</span></a>
     </section>
-
+{ngan_dia_diem}
     <section class="venue" aria-label="Tiệc nhà gái">
       <p class="eyebrow">{nhan_gai}</p>
       <h3>{gai_ten}</h3>
       <p class="addr">{gai_dia_chi}</p>
       <a class="btn btn--outline" href="{gai_maps}" target="_blank" rel="noopener">Chỉ đường<span class="visually-hidden"> đến tiệc nhà gái (mở Google Maps)</span></a>
     </section>
-
+{album}
     <section class="rsvp" aria-labelledby="rsvp-title">
       <h2 id="rsvp-title">Xác nhận tham dự</h2>
       <form id="rsvp-form" novalidate>
         <div style="display:grid;gap:20px">
           <div class="field" data-field="ten">
             <label for="f-ten">Họ và tên</label>
-            <input id="f-ten" name="ten" type="text" autocomplete="name" placeholder="Nguyễn Văn A" required>
+            <input id="f-ten" name="ten" type="text" autocomplete="name" placeholder="{ten_mau}" required>
             <span class="field__msg" role="alert"></span>
           </div>
           <div class="field" data-field="soNguoi">
@@ -136,16 +175,20 @@ TEMPLATE = """<!doctype html>
             <input id="f-so" name="soNguoi" type="number" inputmode="numeric" min="1" max="20" placeholder="Ví dụ: 2" required>
             <span class="field__msg" role="alert"></span>
           </div>
-          <div class="field" data-field="ben">
-            <label for="f-ben">Bạn dự tiệc bên nào?</label>
-            <select id="f-ben" name="ben" required>
-              <option value="">Chọn…</option>
-              <option value="trai">{chon_trai}</option>
-              <option value="gai">{chon_gai}</option>
-              <option value="ca-hai">Cả hai bên</option>
-            </select>
+          <fieldset class="field field--group" data-field="ben">
+            <legend>Bạn dự tiệc bên nào?</legend>
+            <label class="check">
+              <input type="checkbox" name="ben" value="trai">
+              <span class="check__box" aria-hidden="true"></span>
+              <span class="check__text">{chon_trai}</span>
+            </label>
+            <label class="check">
+              <input type="checkbox" name="ben" value="gai">
+              <span class="check__box" aria-hidden="true"></span>
+              <span class="check__text">{chon_gai}</span>
+            </label>
             <span class="field__msg" role="alert"></span>
-          </div>
+          </fieldset>
           <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
           <button class="btn btn--navy" type="submit">Gửi xác nhận</button>
           <p class="rsvp__status" id="rsvp-status" role="status" aria-live="polite"></p>
@@ -157,16 +200,90 @@ TEMPLATE = """<!doctype html>
       </div>
     </section>
 
+    <button class="btn btn--gold btn--block" id="gui-qua" type="button" aria-haspopup="dialog">Gửi quà mừng cưới</button>
+
     <p class="closing">Sự hiện diện của các bạn<br>là niềm vinh hạnh của chúng tôi.</p>
   </div>
 </section>
 
 </main>
+
+<dialog id="hop-qua" class="gift" aria-labelledby="qua-tieu-de">
+  <div class="gift__panel">
+    <span class="gift__handle" aria-hidden="true"></span>
+    <h2 class="visually-hidden" id="qua-tieu-de">Gửi quà mừng cưới</h2>
+    <div class="gift__grid">
+{qua}
+    </div>
+    <button class="btn btn--outline" type="button" data-close>Đóng</button>
+  </div>
+</dialog>
+
 <script src="/assets/js/config.js"></script>
 <script src="/assets/js/app.js"></script>
 </body>
 </html>
 """
+
+
+def _qua_cards():
+    out = []
+    for q in QUA:
+        ten = html.escape(q["ten"], quote=True)
+        out.append(
+            f'      <section class="gift__card" aria-label="{html.escape(q["vai"])} {ten}">\n'
+            f'        <p class="eyebrow">{html.escape(q["vai"])}</p>\n'
+            f'        <p class="gift__name">{ten}</p>\n'
+            f'        <p class="gift__bank">{html.escape(q["bank"])}</p>\n'
+            f'        <div class="gift__qr"><img src="{q["qr"]}" width="200" height="200" '
+            f'alt="Mã QR chuyển khoản đến {ten}" loading="lazy" decoding="async"></div>\n'
+            f'      </section>'
+        )
+    return "\n".join(out)
+
+
+def _album_layout(n):
+    """Kiểu ô cho 5–7 ảnh: wide = ngang lớn, half = dọc, tall = dọc cao, sq = nhỏ."""
+    if n == 5:
+        return ["wide", "half", "half", "half", "half"]
+    if n == 6:
+        return ["wide", "half", "half", "tall", "sq", "sq"]
+    if n == 7:
+        return ["wide", "half", "half", "tall", "sq", "sq", "wide"]
+    raise SystemExit(f"ALBUM cần 5, 6 hoặc 7 ảnh (đang có {n}).")
+
+
+def _album():
+    if not SHOW_ALBUM:
+        return ""
+    layout = _album_layout(len(ALBUM))
+    items = []
+    for i, (name, kind) in enumerate(zip(ALBUM, layout), start=1):
+        path = ROOT / ALBUM_DIR / name
+        if not path.exists():
+            raise SystemExit(f"Thiếu ảnh album: {ALBUM_DIR}/{name}")
+        items.append(
+            f'        <figure class="album__item album__item--{kind}"><img src="/{ALBUM_DIR}/{name}" '
+            f'alt="Ảnh cưới {i} của Thanh Tùng và Vân Anh" loading="lazy" decoding="async"></figure>'
+        )
+    return (
+        '\n    <section class="album" aria-labelledby="album-title">\n'
+        '      <p class="eyebrow" id="album-title">Album ảnh cưới</p>\n'
+        '      <p class="album__lead">Khoảnh khắc của chúng mình</p>\n'
+        '      <div class="album__grid">\n' + "\n".join(items) + "\n      </div>\n"
+        "    </section>\n"
+    )
+
+
+def _anh_bia(cfg):
+    if not (ANH_BIA and cfg.get("co_anh_bia")):
+        return ""
+    if not (ROOT / ANH_BIA).exists():
+        raise SystemExit(f"Thiếu ảnh tiêu đề: {ANH_BIA}")
+    return (
+        '    <figure class="cover__photo"><img src="/' + ANH_BIA + '" width="760" height="1000" '
+        'alt="Thanh Tùng và Vân Anh" decoding="async"></figure>\n'
+    )
 
 
 def render(cfg):
@@ -178,7 +295,13 @@ def render(cfg):
     # Escape các trường chữ thường; giữ nguyên <br> trong địa chỉ.
     for k in ("ngay", "am", "bia_trai", "bia_gai", "nhan_trai", "nhan_gai", "chon_trai", "chon_gai"):
         data[k] = html.escape(data[k], quote=False)
+    data["ten_mau"] = html.escape(data["ten_mau"], quote=True)
     data["mo_ta"] = html.escape(data["mo_ta"], quote=True)
+    data["anh_bia"] = _anh_bia(cfg)
+    data["cover_class"] = " cover--photo" if data["anh_bia"] else ""
+    data["ngan_dia_diem"] = '\n    <span class="rule" aria-hidden="true"><i></i></span>\n' if cfg["ngan_dia_diem"] else ""
+    data["album"] = _album()
+    data["qua"] = _qua_cards()
     return TEMPLATE.format(**data)
 
 

@@ -11,11 +11,23 @@ Website tĩnh (HTML/CSS/JS thuần, không cần build), chạy thẳng trên Ve
 Sửa chữ/giờ trong `tools/build.py` (mục `BAN_A`, `BAN_B`, `TRAI`, `GAI`) rồi chạy `python3 tools/build.py`
 để sinh lại `index.html` và `thu-bay/index.html`. Đổi ảnh cưới bằng cách thay `assets/img/anh-cuoi.jpg`.
 
+### Thêm ảnh tiêu đề và album ảnh cưới
+Hai phần này đang **tắt** (chưa có ảnh). Khi đã có ảnh:
+- **Ảnh tiêu đề** (khung vòm trên trang bìa, ảnh dọc 3:4): chép ảnh vào `assets/img/anh-bia.jpg`, trong `tools/build.py` đặt `ANH_BIA = "assets/img/anh-bia.jpg"`. Bản B đang để `co_anh_bia: False` theo thiết kế Figma; đổi thành `True` nếu muốn bản B cũng có.
+- **Album** (5, 6 hoặc 7 ảnh): chép ảnh vào `assets/img/album/`, sửa danh sách `ALBUM` cho khớp tên file, đặt `SHOW_ALBUM = True`.
+- Chạy `python3 tools/build.py`, commit và đẩy lên GitHub. Vercel tự cập nhật. Thay ảnh cũ bằng ảnh mới **cùng tên** thì không phải sửa code.
+- Nên nén ảnh trước (chiều dài cạnh dài ≤ 1600 px, khoảng 200–400 KB mỗi ảnh) để thiệp tải nhanh trên điện thoại.
+
+### Quà mừng cưới
+Nút "Gửi quà mừng cưới" mở hộp thoại hai mã QR (`assets/img/qr-chu-re.svg`, `qr-co-dau.svg`). Tên và số tài khoản nằm ở mục `QUA` trong `tools/build.py`.
+
 ## 2. Nối biểu mẫu "Xác nhận tham dự" với Google Sheet
 1. Tạo một Google Sheet mới → **Tiện ích mở rộng → Apps Script**.
 2. Dán nội dung file `rsvp/apps-script.gs`, lưu.
 3. **Triển khai → Triển khai mới → Ứng dụng web**; "Thực thi với tư cách": *Tôi*; "Ai có quyền truy cập": *Bất kỳ ai*. Cấp quyền khi được hỏi.
 4. Sao chép địa chỉ "Ứng dụng web" (kết thúc bằng `/exec`) và dán vào `RSVP_URL` trong `assets/js/config.js`, rồi commit.
+
+Ô "Bạn dự tiệc bên nào?" là hai hộp chọn; cột "Bên" trong Sheet ghi `Nhà trai`, `Nhà gái` hoặc `Cả hai bên`.
 
 Khi `RSVP_URL` còn trống, biểu mẫu báo "chưa được kết nối" thay vì giả vờ gửi thành công.
 

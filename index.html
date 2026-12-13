@@ -90,16 +90,20 @@
             <input id="f-so" name="soNguoi" type="number" inputmode="numeric" min="1" max="20" placeholder="Ví dụ: 2" required>
             <span class="field__msg" role="alert"></span>
           </div>
-          <div class="field" data-field="ben">
-            <label for="f-ben">Bạn dự tiệc bên nào?</label>
-            <select id="f-ben" name="ben" required>
-              <option value="">Chọn…</option>
-              <option value="trai">Nhà trai · 16:00 Chủ Nhật 27.12</option>
-              <option value="gai">Nhà gái · 09:00 Chủ Nhật 27.12</option>
-              <option value="ca-hai">Cả hai bên</option>
-            </select>
+          <fieldset class="field field--group" data-field="ben">
+            <legend>Bạn dự tiệc bên nào?</legend>
+            <label class="check">
+              <input type="checkbox" name="ben" value="trai">
+              <span class="check__box" aria-hidden="true"></span>
+              <span class="check__text">Nhà trai · Chủ Nhật 27.12, 16:00</span>
+            </label>
+            <label class="check">
+              <input type="checkbox" name="ben" value="gai">
+              <span class="check__box" aria-hidden="true"></span>
+              <span class="check__text">Nhà gái · Chủ Nhật 27.12, 09:00</span>
+            </label>
             <span class="field__msg" role="alert"></span>
-          </div>
+          </fieldset>
           <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
           <button class="btn btn--navy" type="submit">Gửi xác nhận</button>
           <p class="rsvp__status" id="rsvp-status" role="status" aria-live="polite"></p>
@@ -111,11 +115,36 @@
       </div>
     </section>
 
+    <button class="btn btn--gold btn--block" id="gui-qua" type="button" aria-haspopup="dialog">Gửi quà mừng cưới</button>
+
     <p class="closing">Sự hiện diện của các bạn<br>là niềm vinh hạnh của chúng tôi.</p>
   </div>
 </section>
 
 </main>
+
+<dialog id="hop-qua" class="gift" aria-labelledby="qua-tieu-de">
+  <div class="gift__panel">
+    <span class="gift__handle" aria-hidden="true"></span>
+    <h2 class="visually-hidden" id="qua-tieu-de">Gửi quà mừng cưới</h2>
+    <div class="gift__grid">
+      <section class="gift__card" aria-label="Chú rể Vũ Thanh Tùng">
+        <p class="eyebrow">Chú rể</p>
+        <p class="gift__name">Vũ Thanh Tùng</p>
+        <p class="gift__bank">Techcombank · 1903 7916 0170 16</p>
+        <div class="gift__qr"><img src="/assets/img/qr-chu-re.svg" width="200" height="200" alt="Mã QR chuyển khoản đến Vũ Thanh Tùng" loading="lazy" decoding="async"></div>
+      </section>
+      <section class="gift__card" aria-label="Cô dâu Vũ Thị Vân Anh">
+        <p class="eyebrow">Cô dâu</p>
+        <p class="gift__name">Vũ Thị Vân Anh</p>
+        <p class="gift__bank">Techcombank · 1903 8362 3770 11</p>
+        <div class="gift__qr"><img src="/assets/img/qr-co-dau.svg" width="200" height="200" alt="Mã QR chuyển khoản đến Vũ Thị Vân Anh" loading="lazy" decoding="async"></div>
+      </section>
+    </div>
+    <button class="btn btn--outline" type="button" data-close>Đóng</button>
+  </div>
+</dialog>
+
 <script src="/assets/js/config.js"></script>
 <script src="/assets/js/app.js"></script>
 </body>
