@@ -18,6 +18,13 @@ Hai phần này đang **tắt** (chưa có ảnh). Khi đã có ảnh:
 - Chạy `python3 tools/build.py`, commit và đẩy lên GitHub. Vercel tự cập nhật. Thay ảnh cũ bằng ảnh mới **cùng tên** thì không phải sửa code.
 - Nên nén ảnh trước (chiều dài cạnh dài ≤ 1600 px, khoảng 200–400 KB mỗi ảnh) để thiệp tải nhanh trên điện thoại.
 
+### Nhạc nền
+
+- File nhạc: `assets/audio/dam-cuoi.m4a`. Đường dẫn khai báo bằng `NHAC` ở đầu `tools/build.py` (đặt `NHAC = None` để bỏ nhạc và nút loa).
+- Nút loa tròn ở góc phải trên. Nhạc bắt đầu khi khách bấm "Mở thiệp" (trình duyệt không cho tự phát khi chưa bấm gì). Khách bấm nút loa để tắt/bật; nếu đã tắt thì lần sau vào lại nhạc không tự bật.
+- Đổi bài: thay file cùng tên rồi push. Nên để dưới khoảng 4 MB (AAC 128 kbps, dưới 4 phút).
+- Chạy `python3 tools/build.py` sau khi đổi `NHAC`.
+
 ### Quà mừng cưới
 Nút "Gửi quà mừng cưới" mở hộp thoại hai mã QR (`assets/img/qr-chu-re.svg`, `qr-co-dau.svg`). Tên và số tài khoản nằm ở mục `QUA` trong `tools/build.py`.
 

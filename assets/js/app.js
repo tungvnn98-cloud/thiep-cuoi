@@ -26,6 +26,63 @@
   window.addEventListener("hashchange", function () { sync(true); });
   sync(false);
 
+  /* ---------- Nhạc nền: nút bật/tắt ---------- */
+  var audio = document.getElementById("nhac");
+  var musicBtn = document.getElementById("nut-nhac");
+  if (audio && musicBtn) {
+    var KEY = "thiep-nhac-tat";          /* khách đã chủ động tắt -> không tự bật lại */
+    var wantPlay = false;                /* trạng thái người dùng muốn (để tiếp tục sau khi quay lại tab) */
+    var fadeTimer = null;
+    var TARGET = 0.7;
+
+    function store(v) { try { if (v) { localStorage.setItem(KEY, "1"); } else { localStorage.removeItem(KEY); } } catch (e) {} }
+    function userMuted() { try { return localStorage.getItem(KEY) === "1"; } catch (e) { return false; } }
+
+    function paint(on) {
+      musicBtn.setAttribute("aria-pressed", on ? "true" : "false");
+      var label = on ? "Tắt nhạc" : "Bật nhạc";
+      musicBtn.setAttribute("aria-label", label);
+      musicBtn.setAttribute("title", label);
+    }
+    function fadeTo(v, ms, done) {
+      clearInterval(fadeTimer);
+      var from = audio.volume, steps = Math.max(1, Math.round(ms / 50)), i = 0;
+      fadeTimer = setInterval(function () {
+        i++;
+        audio.volume = Math.min(1, Math.max(0, from + (v - from) * (i / steps)));
+        if (i >= steps) { clearInterval(fadeTimer); if (done) { done(); } }
+      }, 50);
+    }
+    function play() {
+      wantPlay = true;
+      audio.volume = 0;
+      var p = audio.play();
+      var ok = function () { paint(true); fadeTo(TARGET, 1200); };
+      if (p && p.then) {
+        p.then(ok).catch(function () { wantPlay = false; paint(false); });  /* trình duyệt chặn -> giữ trạng thái tắt */
+      } else { ok(); }
+    }
+    function pause() {
+      wantPlay = false;
+      paint(false);
+      fadeTo(0, 350, function () { audio.pause(); });
+    }
+
+    musicBtn.addEventListener("click", function () {
+      if (audio.paused) { store(false); play(); } else { store(true); pause(); }
+    });
+    /* Bấm "Mở thiệp" là thao tác của khách nên trình duyệt cho phép phát nhạc. */
+    if (openBtn) {
+      openBtn.addEventListener("click", function () { if (audio.paused && !userMuted()) { play(); } });
+    }
+    /* Tạm dừng khi rời tab, phát lại khi quay về nếu khách đang bật. */
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) { audio.pause(); }
+      else if (wantPlay) { audio.play().catch(function () { wantPlay = false; paint(false); }); }
+    });
+    audio.addEventListener("error", function () { musicBtn.hidden = true; });  /* không tải được file -> ẩn nút */
+  }
+
   /* ---------- Gửi quà mừng cưới (hộp thoại QR) ---------- */
   var giftBtn = document.getElementById("gui-qua");
   var dlg = document.getElementById("hop-qua");

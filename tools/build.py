@@ -31,6 +31,10 @@ ALBUM_DIR = "assets/img/album"
 # Ví dụ khi có ảnh: ANH_BIA = "assets/img/anh-bia.jpg"
 ANH_BIA = None
 
+# Nhạc nền (nút bật/tắt ở góc phải trên). None = không có nhạc.
+# File đặt trong assets/audio/. Nhạc chỉ bắt đầu khi khách bấm "Mở thiệp" hoặc bấm nút loa.
+NHAC = "assets/audio/dam-cuoi.m4a"
+
 # ---------------------------------------------------------------------------
 # THÔNG TIN
 # ---------------------------------------------------------------------------
@@ -219,7 +223,7 @@ TEMPLATE = """<!doctype html>
   </div>
 </dialog>
 
-<script src="/assets/js/config.js"></script>
+{nhac}<script src="/assets/js/config.js"></script>
 <script src="/assets/js/app.js"></script>
 </body>
 </html>
@@ -286,6 +290,24 @@ def _anh_bia(cfg):
     )
 
 
+def _nhac():
+    if not NHAC:
+        return ""
+    if not (ROOT / NHAC).exists():
+        raise SystemExit(f"Thiếu file nhạc: {NHAC}")
+    return (
+        '<audio id="nhac" src="/' + NHAC + '" loop preload="none"></audio>\n'
+        '<button class="music" id="nut-nhac" type="button" aria-pressed="false" aria-label="Bật nhạc" title="Bật nhạc">\n'
+        '  <svg class="music__on" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" '
+        'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+        '<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6"/><path d="M18 6.5a8 8 0 0 1 0 11"/></svg>\n'
+        '  <svg class="music__off" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" '
+        'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+        '<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l5 5"/><path d="M21 9.5l-5 5"/></svg>\n'
+        '</button>\n\n'
+    )
+
+
 def render(cfg):
     data = dict(cfg)
     data["mono"] = MONO
@@ -302,6 +324,7 @@ def render(cfg):
     data["ngan_dia_diem"] = '\n    <span class="rule" aria-hidden="true"><i></i></span>\n' if cfg["ngan_dia_diem"] else ""
     data["album"] = _album()
     data["qua"] = _qua_cards()
+    data["nhac"] = _nhac()
     return TEMPLATE.format(**data)
 
 

@@ -260,3 +260,30 @@ body:has(dialog[open]) { overflow: hidden; }
   .cover .mono { margin-bottom: 24px; }
   .cover .names { font-size: 46px; margin-bottom: 18px; }
 }
+
+
+/* =====================  NÚT BẬT/TẮT NHẠC  ===================== */
+.music {
+  position: fixed; z-index: 20; top: calc(30px + env(safe-area-inset-top, 0px)); right: calc(30px + env(safe-area-inset-right, 0px));
+  width: 44px; height: 44px; padding: 0; display: grid; place-items: center;
+  border: 1px solid var(--gold); border-radius: 50%; cursor: pointer;
+  background: rgba(27, 42, 65, 0.88); color: var(--gold-light);
+  transition: background 0.2s, color 0.2s, transform 0.2s;
+}
+.music[hidden] { display: none; }
+.music:hover { background: var(--navy); color: #fff; }
+.music:active { transform: scale(0.94); }
+.music svg { grid-area: 1 / 1; }
+.music__off { display: block; }
+.music__on { display: none; }
+.music[aria-pressed="true"] .music__on { display: block; }
+.music[aria-pressed="true"] .music__off { display: none; }
+.music:focus-visible { outline-color: var(--gold-light); }
+@media (min-width: 900px) { .music { top: 44px; right: 44px; } }
+@media (prefers-reduced-motion: no-preference) {
+  .music[aria-pressed="true"]::after {
+    content: ""; position: absolute; inset: -1px; border-radius: 50%; border: 1px solid var(--gold-light);
+    animation: music-ring 2.4s ease-out infinite; pointer-events: none;
+  }
+  @keyframes music-ring { from { transform: scale(1); opacity: 0.7; } to { transform: scale(1.55); opacity: 0; } }
+}
