@@ -64,10 +64,12 @@ BAN_A = {
     "bia_gai": "Nhà gái · 09:00 · Phong Cốc, Quảng Yên",
     "nhan_trai": "Tiệc nhà trai · 16:00",
     "nhan_gai": "Tiệc nhà gái · 09:00",
+    "nhan_trai_desk": " · Chủ Nhật 27.12",  # chỉ hiện trên máy tính
+    "nhan_gai_desk": " · Chủ Nhật 27.12",
     "chon_trai": "Nhà trai · Chủ Nhật 27.12, 16:00",
     "chon_gai": "Nhà gái · Chủ Nhật 27.12, 09:00",
     "ten_mau": "Nguyễn Văn A",
-    "ngan_dia_diem": False,  # True = có đường phân cách giữa hai nơi tổ chức
+    "ngan_dia_diem": False,  # True = đường phân cách giữa hai nơi tổ chức hiện cả trên điện thoại; False = chỉ trên máy tính
     "co_anh_bia": True,
     "mo_ta": "Thiệp mời lễ thành hôn của Thanh Tùng & Vân Anh · Chủ Nhật 27.12.2026",
 }
@@ -80,6 +82,8 @@ BAN_B = {
     "bia_gai": "Nhà gái · 17:00 · Thứ Bảy 26.12",
     "nhan_trai": "Tiệc nhà trai · 16:00 · Chủ Nhật 27.12",
     "nhan_gai": "Tiệc nhà gái · 17:00 · Thứ Bảy 26.12",
+    "nhan_trai_desk": "",
+    "nhan_gai_desk": "",
     "chon_trai": "Nhà trai · Chủ Nhật 27.12, 16:00",
     "chon_gai": "Nhà gái · Thứ Bảy 26.12, 17:00",
     "ten_mau": "Tên của bạn",
@@ -120,13 +124,14 @@ TEMPLATE = """<!doctype html>
   <span class="frame frame--outer" aria-hidden="true"></span>
   <span class="frame frame--inner" aria-hidden="true"></span>
   <div class="cover__body">
-{anh_bia}    {mono}
-    <p class="eyebrow">Thiệp mời lễ thành hôn</p>
+{anh_bia}    <p class="eyebrow">Thiệp mời lễ thành hôn</p>
     <h1 class="names" id="ten-bia"><span>Thanh Tùng</span><span class="amp" aria-hidden="true">&amp;</span><span class="visually-hidden">và</span><span>Vân Anh</span></h1>
     <span class="rule" aria-hidden="true"><i></i></span>
-    <p class="date">{ngay}</p>
-    <p class="lunar">{am}</p>
-    <p class="lines">{bia_trai}<br>{bia_gai}</p>
+    <div class="cover__time">
+      <p class="date">{ngay}</p>
+      <p class="lunar">{am}</p>
+    </div>
+    <p class="lines"><span>{bia_trai}</span><span>{bia_gai}</span></p>
     <a class="btn btn--gold" id="mo-thiep" href="#thong-tin">Mở thiệp</a>
   </div>
 </section>
@@ -135,12 +140,11 @@ TEMPLATE = """<!doctype html>
   <span class="frame frame--outer" aria-hidden="true"></span>
   <span class="frame frame--inner" aria-hidden="true"></span>
   <div class="info__content">
-    {mono}
     <div class="head">
       <p class="eyebrow">Lễ thành hôn</p>
       <h2 class="names" id="ten-chinh"><span>Thanh Tùng</span><span class="amp" aria-hidden="true">&amp;</span><span class="visually-hidden">và</span><span>Vân Anh</span></h2>
     </div>
-    <span class="rule" aria-hidden="true"><i></i></span>
+    <span class="rule" aria-hidden="true"><b></b><i></i><b></b></span>
 
     <figure class="photo" style="margin:0">
       <img src="/assets/img/anh-cuoi.jpg" width="1086" height="1448" alt="Ảnh cưới của Thanh Tùng và Vân Anh" decoding="async" fetchpriority="low">
@@ -152,14 +156,14 @@ TEMPLATE = """<!doctype html>
     </div>
 
     <section class="venue" aria-label="Tiệc nhà trai">
-      <p class="eyebrow">{nhan_trai}</p>
+      <p class="eyebrow">{nhan_trai}<span class="desk">{nhan_trai_desk}</span></p>
       <h3>{trai_ten}</h3>
       <p class="addr">{trai_dia_chi}</p>
       <a class="btn btn--outline" href="{trai_maps}" target="_blank" rel="noopener">Chỉ đường<span class="visually-hidden"> đến tiệc nhà trai (mở Google Maps)</span></a>
     </section>
 {ngan_dia_diem}
     <section class="venue" aria-label="Tiệc nhà gái">
-      <p class="eyebrow">{nhan_gai}</p>
+      <p class="eyebrow">{nhan_gai}<span class="desk">{nhan_gai_desk}</span></p>
       <h3>{gai_ten}</h3>
       <p class="addr">{gai_dia_chi}</p>
       <a class="btn btn--outline" href="{gai_maps}" target="_blank" rel="noopener">Chỉ đường<span class="visually-hidden"> đến tiệc nhà gái (mở Google Maps)</span></a>
@@ -321,7 +325,8 @@ def render(cfg):
     data["mo_ta"] = html.escape(data["mo_ta"], quote=True)
     data["anh_bia"] = _anh_bia(cfg)
     data["cover_class"] = " cover--photo" if data["anh_bia"] else ""
-    data["ngan_dia_diem"] = '\n    <span class="rule" aria-hidden="true"><i></i></span>\n' if cfg["ngan_dia_diem"] else ""
+    cls = "rule" if cfg["ngan_dia_diem"] else "rule rule--desk"
+    data["ngan_dia_diem"] = f'\n    <span class="{cls}" aria-hidden="true"><b></b><i></i><b></b></span>\n'
     data["album"] = _album()
     data["qua"] = _qua_cards()
     data["nhac"] = _nhac()

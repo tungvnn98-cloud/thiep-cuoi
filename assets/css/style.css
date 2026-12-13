@@ -57,19 +57,21 @@ p { margin: 0; }
 
 /* ---- Tên cô dâu chú rể ---- */
 .names {
-  margin: 0; font-family: var(--serif); font-weight: 400; line-height: 1.1;
+  margin: 0; font-family: var(--serif); font-weight: 400; line-height: 1.333;
   display: grid; justify-items: center; gap: 4px; text-align: center;
 }
-.names .amp { font-style: italic; font-size: 0.5em; color: var(--seal); line-height: 1; }
+.names .amp { font-style: italic; font-size: 22px; color: var(--seal); line-height: 1.32; }
 
 .eyebrow {
-  font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase;
+  font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; line-height: 1.25;
 }
 
 /* ---- Đường phân cách ---- */
-.rule { display: flex; align-items: center; justify-content: center; gap: 8px; width: 165px; }
+.rule { display: flex; align-items: center; justify-content: center; gap: 3px; width: 165px; }
 .rule::before, .rule::after { content: ""; height: 1px; flex: 1; background: var(--gold); }
-.rule i { width: 7px; height: 7px; background: var(--gold); transform: rotate(45deg); }
+.rule i { width: 7px; height: 7px; background: var(--gold); transform: rotate(45deg); margin: 0 1px; }
+.rule b { width: 3px; height: 3px; border-radius: 50%; background: var(--gold); }
+.rule--desk { display: none; }
 
 /* ---- Nút ---- */
 .btn {
@@ -80,7 +82,7 @@ p { margin: 0; }
   -webkit-tap-highlight-color: transparent;
 }
 .btn:active { transform: scale(0.97); }
-.btn--gold { background: var(--gold-light); color: var(--navy); }
+.btn--gold { background: var(--gold-light); color: var(--navy); min-height: 52px; padding: 0 40px; font-size: 15px; }
 .btn--gold:hover { background: #e4cd9d; }
 .btn--outline { background: transparent; border-color: var(--gold); color: var(--navy); min-width: 130px; }
 .btn--outline:hover { background: rgba(184, 147, 74, 0.12); }
@@ -98,18 +100,16 @@ p { margin: 0; }
   position: absolute; inset: 0; z-index: -1; opacity: 0.16;
   background: url("../img/hinh-nen-sua-dan.webp") center / cover no-repeat;
 }
-.cover__body { display: grid; justify-items: center; gap: 0; text-align: center; max-width: 420px; }
-.cover .mono { margin-bottom: 36px; color: var(--ivory); }
-.cover .mono__year { color: var(--gold-light); }
-.cover .mono__amp { color: var(--gold-light); }
-.cover .eyebrow { color: var(--gold-light); margin-bottom: 22px; }
-.cover .names { font-size: 48px; margin-bottom: 26px; }
+.cover__body { display: grid; justify-items: center; gap: 24px; text-align: center; max-width: 420px; }
+.cover__time { display: grid; gap: 8px; justify-items: center; }
+.cover .eyebrow { color: var(--gold-light); }
+.cover .names { font-size: 40px; }
 .cover .names .amp { color: var(--gold-light); }
-.cover .rule { width: 120px; gap: 0; margin-bottom: 22px; }
+.cover .rule { width: 120px; gap: 0; }
 .cover .rule i { display: none; }
-.cover .date { font-size: 18px; font-weight: 500; margin-bottom: 6px; }
-.cover .lunar { font-size: 13px; color: #d7dbe3; margin-bottom: 22px; }
-.cover .lines { font-size: 14px; line-height: 1.7; color: #eceff4; margin-bottom: 32px; }
+.cover .date { font-size: 16px; font-weight: 500; line-height: 1.25; }
+.cover .lunar { font-size: 13px; color: #d7dbe3; line-height: 1.25; }
+.cover .lines { font-size: 14px; line-height: 1.29; color: #eceff4; display: grid; gap: 6px; justify-items: center; }
 
 /* ---- Ảnh tiêu đề trên trang bìa (chỉ khi ANH_BIA có ảnh) ---- */
 .cover__photo { position: relative; margin: 0 0 20px; width: 190px; }
@@ -117,15 +117,13 @@ p { margin: 0; }
 .cover__photo::before {
   content: ""; position: absolute; inset: -8px; border: 1px solid var(--gold-light); border-radius: 999px 999px 0 0; pointer-events: none;
 }
-.cover--photo .mono { display: none; }
 
 /* =====================  TRANG THÔNG TIN LỄ  ===================== */
 .info { position: relative; min-height: 100vh; min-height: 100svh; background: var(--ivory); padding: 64px 40px; }
 .info__content { position: relative; max-width: 310px; margin: 0 auto; display: grid; gap: 36px; justify-items: center; text-align: center; }
-.info .mono { color: var(--navy); }
 .info .head { display: grid; gap: 14px; justify-items: center; }
 .info .head .eyebrow { color: var(--navy); }
-.info .names { font-size: 46px; color: var(--navy); }
+.info .names { font-size: 36px; color: var(--navy); }
 
 .photo {
   width: 100%; padding: 4px; background: var(--white); border: 1px solid var(--gold); border-radius: 6px;
@@ -134,14 +132,15 @@ p { margin: 0; }
 .photo img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; object-position: center 30%; border-radius: 3px; }
 
 .when { display: grid; gap: 8px; }
-.when .date { font-size: 18px; font-weight: 500; }
-.when .lunar { font-size: 13px; color: var(--muted); }
+.when .date { font-size: 18px; font-weight: 500; line-height: 1.27; }
+.when .lunar { font-size: 13px; color: var(--muted); line-height: 1.25; }
 
 .venue { display: grid; gap: 10px; justify-items: center; width: 100%; }
 .venue .eyebrow { color: var(--navy); }
 .venue h3 { margin: 0; font-size: 17px; font-weight: 600; line-height: 1.3; }
 .venue .addr { font-size: 14px; line-height: 1.5; color: var(--muted); }
 .venue .btn { margin-top: 4px; }
+.desk { display: none; }
 
 /* ---- Biểu mẫu xác nhận ---- */
 .rsvp { width: 100%; display: grid; gap: 20px; text-align: left; }
@@ -232,21 +231,28 @@ body:has(dialog[open]) { overflow: hidden; }
 
 /* =====================  MÁY TÍNH  ===================== */
 @media (min-width: 900px) {
-  .frame--outer { inset: 16px; }
-  .frame--inner { inset: 26px; }
   .cover { padding: 96px 48px; }
+  .cover__body { max-width: 480px; gap: 28px; }
   .cover .names { font-size: 56px; }
-  .cover .names .amp { font-size: 0.45em; }
-  .cover .lines { font-size: 15px; }
-  .info { padding: 96px 48px; }
-  .info__content { max-width: 380px; gap: 44px; }
-  .info .names { font-size: 50px; }
+  .cover .names .amp { font-size: 28px; }
+  .cover .date { font-size: 18px; line-height: 1.27; }
   .cover__art { background-size: auto 112%; }
+  .info { padding: 80px 48px; }
+  .info__content { max-width: 800px; gap: 36px; }
+  .info .names { font-size: 48px; }
+  .info .names .amp { font-size: 26px; }
+  .info .head .eyebrow { font-size: 16px; }
+  .photo img { aspect-ratio: 79 / 64; object-position: center 22%; }
+  .when { display: none; }
+  .desk { display: inline; }
+  .rule--desk { display: flex; }
+  .venue .eyebrow { font-size: 20px; }
+  .venue .addr { font-size: 16px; }
+  .rsvp, .info__content > .btn--block { max-width: 480px; margin-inline: auto; }
   .cover--photo .cover__body { max-width: 980px; grid-template-columns: 320px minmax(0, 480px); column-gap: 72px; align-items: center; }
   .cover--photo .cover__body > * { grid-column: 2; }
   .cover--photo .cover__photo { grid-column: 1; grid-row: 1 / span 8; width: 320px; margin: 0; }
   .cover--photo .cover__photo img { aspect-ratio: 320 / 520; }
-  .cover--photo .mono { display: grid; }
   .gift { margin: auto; max-width: 560px; border-radius: 16px; border-bottom: 1px solid var(--gold); }
   .gift__handle { display: none; }
   .gift__panel { padding: 40px 48px 36px; gap: 24px; }
@@ -257,14 +263,14 @@ body:has(dialog[open]) { overflow: hidden; }
 
 @media (min-width: 900px) and (max-height: 760px) {
   .cover { padding: 72px 48px; }
-  .cover .mono { margin-bottom: 24px; }
-  .cover .names { font-size: 46px; margin-bottom: 18px; }
+  .cover__body { gap: 20px; }
+  .cover .names { font-size: 46px; }
 }
 
 
 /* =====================  NÚT BẬT/TẮT NHẠC  ===================== */
 .music {
-  position: fixed; z-index: 20; top: calc(30px + env(safe-area-inset-top, 0px)); right: calc(30px + env(safe-area-inset-right, 0px));
+  position: fixed; z-index: 20; bottom: calc(30px + env(safe-area-inset-bottom, 0px)); right: calc(30px + env(safe-area-inset-right, 0px));
   width: 44px; height: 44px; padding: 0; display: grid; place-items: center;
   border: 1px solid var(--gold); border-radius: 50%; cursor: pointer;
   background: rgba(27, 42, 65, 0.88); color: var(--gold-light);
@@ -279,7 +285,7 @@ body:has(dialog[open]) { overflow: hidden; }
 .music[aria-pressed="true"] .music__on { display: block; }
 .music[aria-pressed="true"] .music__off { display: none; }
 .music:focus-visible { outline-color: var(--gold-light); }
-@media (min-width: 900px) { .music { top: 44px; right: 44px; } }
+@media (min-width: 900px) { .music { bottom: 44px; right: 44px; } }
 @media (prefers-reduced-motion: no-preference) {
   .music[aria-pressed="true"]::after {
     content: ""; position: absolute; inset: -1px; border-radius: 50%; border: 1px solid var(--gold-light);
