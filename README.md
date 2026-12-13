@@ -41,3 +41,9 @@ Khi `RSVP_URL` còn trống, biểu mẫu báo "chưa được kết nối" thay
 ## 3. Ghi chú
 - Trang đặt `noindex` để Google không đưa thiệp vào kết quả tìm kiếm.
 - Chữ dùng Google Fonts (Playfair Display, Be Vietnam Pro).
+
+### Hai tên miền
+
+- `ta-wedding-27.vercel.app` mở bản A (chỉ ngày 27/12).
+- `ta-wedding-26-27.vercel.app` mở bản B (26 + 27/12). Tên miền này được nối bằng `rewrites` trong `vercel.json` (theo tên host).
+- Tên miền cũ `thiep-cuoi-q7hg.vercel.app` vẫn mở bản A ở `/` và bản B ở `/thu-bay`.
