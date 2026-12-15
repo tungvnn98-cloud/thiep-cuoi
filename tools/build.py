@@ -14,8 +14,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 # ---------------------------------------------------------------------------
 # CÔNG TẮC ẢNH
 # ---------------------------------------------------------------------------
-SHOW_ALBUM = True  # Album đang hiện (23 ảnh trong assets/img/album/)
-# Tên file ảnh album, đặt trong assets/img/album/. Từ 5 ảnh trở lên; cứ 6 ảnh lặp một khối bố cục.
+SHOW_ALBUM = True  # Album đang hiện (8 ảnh trong assets/img/album/)
+# Tên file ảnh album, đặt trong assets/img/album/. Dùng 5, 6, 7 hoặc 8 ảnh (đang dùng 8).
 # Thứ tự = thứ tự hiển thị (ảnh 1 là ảnh ngang lớn).
 ALBUM = [
     "album-1.jpg",
@@ -26,21 +26,6 @@ ALBUM = [
     "album-6.jpg",
     "album-7.jpg",
     "album-8.jpg",
-    "album-9.jpg",
-    "album-10.jpg",
-    "album-11.jpg",
-    "album-12.jpg",
-    "album-13.jpg",
-    "album-14.jpg",
-    "album-15.jpg",
-    "album-16.jpg",
-    "album-17.jpg",
-    "album-18.jpg",
-    "album-19.jpg",
-    "album-20.jpg",
-    "album-21.jpg",
-    "album-22.jpg",
-    "album-23.jpg",
 ]
 ALBUM_DIR = "assets/img/album"
 
@@ -264,23 +249,16 @@ def _qua_cards():
 
 
 def _album_layout(n):
-    """Kiểu ô: wide = ngang lớn, half = dọc, tall = dọc cao, sq = nhỏ.
-    Cứ 6 ảnh là một khối; khối cuối còn 5 ảnh thì dùng bố cục 5 ảnh."""
-    if n < 5:
-        raise SystemExit(f"ALBUM cần ít nhất 5 ảnh (đang có {n}).")
-    block6 = ["wide", "half", "half", "tall", "sq", "sq"]
-    out = []
-    while n - len(out) > 0:
-        left = n - len(out)
-        if left >= 6 and left != 7:
-            out += block6
-        elif left == 7:
-            out += block6 + ["wide"]
-        elif left == 5:
-            out += ["wide", "half", "half", "half", "half"]
-        else:
-            raise SystemExit(f"Số ảnh album ({n}) cho khối cuối {left} ảnh: hãy dùng thêm hoặc bớt ảnh.")
-    return out
+    """Kiểu ô: wide = ngang lớn, half = dọc, tall = dọc cao, sq = nhỏ."""
+    layouts = {
+        5: ["wide", "half", "half", "half", "half"],
+        6: ["wide", "half", "half", "tall", "sq", "sq"],
+        7: ["wide", "half", "half", "tall", "sq", "sq", "wide"],
+        8: ["wide", "half", "half", "tall", "sq", "sq", "half", "half"],
+    }
+    if n not in layouts:
+        raise SystemExit(f"ALBUM cần 5, 6, 7 hoặc 8 ảnh (đang có {n}).")
+    return layouts[n]
 
 
 def _album():

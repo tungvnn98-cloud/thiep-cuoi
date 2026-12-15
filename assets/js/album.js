@@ -1,4 +1,4 @@
-/* Album: xem thêm / ẩn bớt và xem ảnh lớn (trước / sau, vuốt, bàn phím). */
+/* Album: bấm ảnh để xem lớn (trước / sau, vuốt, bàn phím). */
 (function () {
   "use strict";
   var section = document.querySelector(".album");
@@ -7,33 +7,6 @@
   var items = Array.prototype.slice.call(grid.querySelectorAll(".album__item"));
   var buttons = items.map(function (it) { return it.querySelector(".album__open"); });
   var total = items.length;
-  var FIRST = 6;
-
-  /* ---------- Xem thêm / Ẩn bớt ---------- */
-  var toggle = null;
-  if (total > FIRST) {
-    var wrap = document.createElement("div");
-    wrap.className = "album__more";
-    toggle = document.createElement("button");
-    toggle.type = "button";
-    toggle.className = "btn btn--outline";
-    toggle.setAttribute("aria-controls", "album-grid");
-    wrap.appendChild(toggle);
-    grid.insertAdjacentElement("afterend", wrap);
-    var expanded = false;
-    var apply = function () {
-      items.forEach(function (it, i) { it.hidden = !expanded && i >= FIRST; });
-      toggle.setAttribute("aria-expanded", String(expanded));
-      toggle.textContent = expanded ? "Ẩn bớt" : "Xem thêm " + (total - FIRST) + " ảnh";
-    };
-    toggle.addEventListener("click", function () {
-      expanded = !expanded;
-      apply();
-      if (!expanded) section.scrollIntoView({ block: "start", behavior: reduce() ? "auto" : "smooth" });
-    });
-    apply();
-  }
-  function reduce() { return window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches; }
 
   /* ---------- Xem ảnh lớn ---------- */
   var box = document.createElement("div");
@@ -86,9 +59,7 @@
     box.hidden = true;
     document.documentElement.classList.remove("lightbox-open");
     img.removeAttribute("src");
-    /* ảnh vừa xem có thể đang ẩn (đã gập album): mở lại thì mới trả focus được */
-    if (opener && document.contains(opener) && !opener.closest("[hidden]")) opener.focus({ preventScroll: true });
-    else if (toggle) toggle.focus({ preventScroll: true });
+    if (opener && document.contains(opener)) opener.focus({ preventScroll: true });
   }
   function go(d) { show(current + d); }
 
