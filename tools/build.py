@@ -14,7 +14,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 # ---------------------------------------------------------------------------
 # CÔNG TẮC ẢNH
 # ---------------------------------------------------------------------------
-SHOW_ALBUM = False  # Đang ẩn. Bật True khi đã bỏ ảnh vào assets/img/album/
+SHOW_ALBUM = True  # Album đang hiện (6 ảnh trong assets/img/album/)
 # Tên file ảnh album, đặt trong assets/img/album/. Dùng 5, 6 hoặc 7 ảnh.
 # Thứ tự = thứ tự hiển thị (ảnh 1 là ảnh ngang lớn).
 ALBUM = [
@@ -29,7 +29,7 @@ ALBUM_DIR = "assets/img/album"
 
 # Ảnh tiêu đề trên trang bìa (ảnh dọc 3:4). None = không hiện.
 # Ví dụ khi có ảnh: ANH_BIA = "assets/img/anh-bia.jpg"
-ANH_BIA = None
+ANH_BIA = "assets/img/anh-bia.jpg"
 
 # Nhạc nền (nút bật/tắt ở góc phải trên). None = không có nhạc.
 # File đặt trong assets/audio/. Nhạc chỉ bắt đầu khi khách bấm "Mở thiệp" hoặc bấm nút loa.
