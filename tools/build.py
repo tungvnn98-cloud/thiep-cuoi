@@ -68,7 +68,7 @@ BAN_A = {
     "chon_trai": "Nhà trai · 27/12/2026, 16:00",
     "chon_gai": "Nhà gái · 27/12/2026, 09:00",
     "ten_mau": "Tên của bạn",
-    "co_anh_bia": True,
+    "co_anh_bia": False,  # Bản A: đã bỏ ảnh ở trang bìa theo yêu cầu
     "mo_ta": "Thiệp mời lễ thành hôn của Thanh Tùng & Vân Anh · Chủ Nhật 27.12.2026",
 }
 BAN_B = {
