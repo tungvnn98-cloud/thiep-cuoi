@@ -241,6 +241,7 @@ TEMPLATE = """<!doctype html>
 
 {nhac}<script src="/assets/js/config.js"></script>
 <script src="/assets/js/app.js"></script>
+<script src="/assets/js/album.js"></script>
 </body>
 </html>
 """
@@ -291,15 +292,19 @@ def _album():
         path = ROOT / ALBUM_DIR / name
         if not path.exists():
             raise SystemExit(f"Thiếu ảnh album: {ALBUM_DIR}/{name}")
+        n = name.split("-")[1].split(".")[0]
         items.append(
-            f'        <figure class="album__item album__item--{kind}"><img src="/{ALBUM_DIR}/{name}" '
-            f'alt="Ảnh cưới {i} của Thanh Tùng và Vân Anh" loading="lazy" decoding="async"></figure>'
+            f'        <figure class="album__item album__item--{kind}">'
+            f'<button type="button" class="album__open" data-full="/{ALBUM_DIR}/full/full-{n}.jpg" '
+            f'aria-label="Xem ảnh {i} trên {len(ALBUM)}">'
+            f'<img src="/{ALBUM_DIR}/{name}" alt="Ảnh cưới {i} của Thanh Tùng và Vân Anh" '
+            f'loading="lazy" decoding="async"></button></figure>'
         )
     return (
         '\n    <section class="album" aria-labelledby="album-title">\n'
         '      <p class="eyebrow" id="album-title">Album ảnh cưới</p>\n'
         '      <p class="album__lead">Khoảnh khắc của chúng mình</p>\n'
-        '      <div class="album__grid">\n' + "\n".join(items) + "\n      </div>\n"
+        '      <div class="album__grid" id="album-grid">\n' + "\n".join(items) + "\n      </div>\n"
         "    </section>\n"
     )
 
