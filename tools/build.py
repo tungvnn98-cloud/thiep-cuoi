@@ -338,11 +338,25 @@ def render(cfg):
     return TEMPLATE.format(**data)
 
 
+def _cache_bust(page):
+    """Gắn ?v=<mã băm nội dung> vào ảnh .jpg để thay ảnh là trình duyệt tải ảnh mới ngay."""
+    import hashlib
+    import re
+
+    def add(m):
+        path = ROOT / m.group(1).lstrip("/")
+        if not path.exists():
+            return m.group(0)
+        return f'{m.group(1)}?v={hashlib.md5(path.read_bytes()).hexdigest()[:8]}'
+
+    return re.sub(r'(/assets/img/[A-Za-z0-9_/.-]+\.jpg)(?![A-Za-z0-9?])', add, page)
+
+
 def main():
     for cfg in (BAN_A, BAN_B):
         out = ROOT / cfg["slug"] / "index.html" if cfg["slug"] else ROOT / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(render(cfg), encoding="utf-8")
+        out.write_text(_cache_bust(render(cfg)), encoding="utf-8")
         print("ghi", out.relative_to(ROOT))
 
 
