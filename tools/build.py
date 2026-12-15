@@ -3,7 +3,7 @@
 Sửa nội dung ở BAN_A / BAN_B rồi chạy:  python3 tools/build.py
 
 Hai công tắc quan trọng (ở ngay dưới đây):
-  SHOW_ALBUM  = True  -> hiện mục "Album ảnh cưới" (cần 5–7 ảnh trong ALBUM)
+  SHOW_ALBUM  = True  -> hiện mục "Album ảnh cưới" (đặt ảnh trong ALBUM, từ 5 ảnh trở lên)
   ANH_BIA     = "..." -> hiện ảnh tiêu đề (khung vòm) trên trang bìa
 """
 import html
@@ -14,8 +14,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 # ---------------------------------------------------------------------------
 # CÔNG TẮC ẢNH
 # ---------------------------------------------------------------------------
-SHOW_ALBUM = True  # Album đang hiện (6 ảnh trong assets/img/album/)
-# Tên file ảnh album, đặt trong assets/img/album/. Dùng 5, 6 hoặc 7 ảnh.
+SHOW_ALBUM = True  # Album đang hiện (23 ảnh trong assets/img/album/)
+# Tên file ảnh album, đặt trong assets/img/album/. Từ 5 ảnh trở lên; cứ 6 ảnh lặp một khối bố cục.
 # Thứ tự = thứ tự hiển thị (ảnh 1 là ảnh ngang lớn).
 ALBUM = [
     "album-1.jpg",
@@ -24,6 +24,23 @@ ALBUM = [
     "album-4.jpg",
     "album-5.jpg",
     "album-6.jpg",
+    "album-7.jpg",
+    "album-8.jpg",
+    "album-9.jpg",
+    "album-10.jpg",
+    "album-11.jpg",
+    "album-12.jpg",
+    "album-13.jpg",
+    "album-14.jpg",
+    "album-15.jpg",
+    "album-16.jpg",
+    "album-17.jpg",
+    "album-18.jpg",
+    "album-19.jpg",
+    "album-20.jpg",
+    "album-21.jpg",
+    "album-22.jpg",
+    "album-23.jpg",
 ]
 ALBUM_DIR = "assets/img/album"
 
@@ -246,14 +263,23 @@ def _qua_cards():
 
 
 def _album_layout(n):
-    """Kiểu ô cho 5–7 ảnh: wide = ngang lớn, half = dọc, tall = dọc cao, sq = nhỏ."""
-    if n == 5:
-        return ["wide", "half", "half", "half", "half"]
-    if n == 6:
-        return ["wide", "half", "half", "tall", "sq", "sq"]
-    if n == 7:
-        return ["wide", "half", "half", "tall", "sq", "sq", "wide"]
-    raise SystemExit(f"ALBUM cần 5, 6 hoặc 7 ảnh (đang có {n}).")
+    """Kiểu ô: wide = ngang lớn, half = dọc, tall = dọc cao, sq = nhỏ.
+    Cứ 6 ảnh là một khối; khối cuối còn 5 ảnh thì dùng bố cục 5 ảnh."""
+    if n < 5:
+        raise SystemExit(f"ALBUM cần ít nhất 5 ảnh (đang có {n}).")
+    block6 = ["wide", "half", "half", "tall", "sq", "sq"]
+    out = []
+    while n - len(out) > 0:
+        left = n - len(out)
+        if left >= 6 and left != 7:
+            out += block6
+        elif left == 7:
+            out += block6 + ["wide"]
+        elif left == 5:
+            out += ["wide", "half", "half", "half", "half"]
+        else:
+            raise SystemExit(f"Số ảnh album ({n}) cho khối cuối {left} ảnh: hãy dùng thêm hoặc bớt ảnh.")
+    return out
 
 
 def _album():
